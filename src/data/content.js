@@ -1,8 +1,8 @@
 
 export const training = [
     {
-        id: 'triathlon',
-        title: 'Triathlon',
+        id: 'multi-esportes',
+        title: 'Multi Esportes',
         tag: 'RESISTÊNCIA & SUPERAÇÃO',
         description: 'Treinamento integrado de natação, ciclismo e corrida para desenvolver resistência, técnica e desempenho.',
         icon: 'medal'
@@ -43,6 +43,8 @@ export const training = [
         icon: 'shield'
     }
 ];
+
+export const nutritionBenefit = 'Acompanhamento nutricional';
 
 export const consulting = [
     {

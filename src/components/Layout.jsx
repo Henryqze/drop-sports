@@ -2,7 +2,16 @@ import {useState, useEffect} from 'react';
 import {Link, NavLink, useLocation} from 'react-router-dom';
 import {ArrowUpRight, Instagram, Menu, X, ArrowRight} from 'lucide-react';
 
-const links = [['/', 'Início'], ['/treinos', 'Treinos'], ['/consultorias', 'Consultorias'], ['/galeria', 'Galeria'], ['/contato', 'Contato'], ['/nos-conheca', 'Nos conheça']];
+const links = [
+    ['/', 'Início'],
+    ['/treinos', 'Treinos'],
+    ['/consultorias', 'Consultorias'],
+    ['/nutricao', 'Nutrição'],
+    ['/psicologa', 'Psicóloga'],
+    ['/galeria', 'Galeria'],
+    ['/contato', 'Contato'],
+    ['/nos-conheca', 'Nos conheça']
+];
 
 export function Brand() {
     return <Link className="brand" to="/" aria-label="Drop Sports, voltar ao início"><span

@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import {ArrowUpRight, Instagram, Mail, MessageCircle, ShieldCheck} from 'lucide-react';
 import {PageHero, SectionHeading} from '../components/Layout';
-import {training, consulting} from '../data/content';
+import {training, consulting, nutritionBenefit} from '../data/content';
 
 export default function Contato() {
     const [params] = useSearchParams();
@@ -18,7 +18,7 @@ export default function Contato() {
     const whats = import.meta.env.VITE_WHATSAPP_NUMBER;
     const instagram = import.meta.env.VITE_INSTAGRAM_USERNAME;
     const email = import.meta.env.VITE_CONTACT_EMAIL;
-    const options = [...training.map(t => t.title), ...consulting.map(c => c.title)];
+    const options = [...training.map(t => t.title), ...consulting.map(c => c.title), nutritionBenefit];
 
     function update(e) {
         const {name, value, type, checked} = e.target;
@@ -101,8 +101,7 @@ export default function Contato() {
                         <button type="submit"
                                 className="button form-submit">{whats ? 'Conversar pelo WhatsApp' : 'Validar formulário'}
                             <ArrowUpRight size={19}/></button>
-                        <p className="form-footnote"><ShieldCheck size={15}/> Nesta versão, os dados não são enviados ao
-                            banco de dados.</p></form>
+                        <p className="form-footnote"><ShieldCheck size={15}/> Testes em andamento.</p></form>
                 </div>
             </div>
         </section>

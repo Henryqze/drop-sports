@@ -17,13 +17,15 @@ export default function NosConheca() {
                         Nossa proposta é oferecer orientação para quem deseja começar, recomeçar ou buscar novos
                         desafios.</p><p>Valorizamos o compromisso com cada etapa do processo, respeitando a
                         individualidade, a rotina e os objetivos de quem treina.</p>
-                    <div className="bio-notice"><strong>Sobre o profissional</strong><span>Muito além do treino. Ciência, estratégia e evolução.
-Acredito que o verdadeiro desempenho esportivo começa com a compreensão do corpo, da mente e do movimento.
-Minha atuação na Educação Física é fundamentada em três áreas essenciais: Fisiologia do Exercício, Psicologia do Esporte e Cinesiologia e Biomecânica do Exercício. Essa combinação permite desenvolver uma abordagem integrada, que considera não apenas a capacidade física, mas também os aspectos mentais e a qualidade dos movimentos.
-Por meio da Fisiologia do Exercício, busco compreender as respostas e adaptações do organismo ao treinamento. Com a Psicologia do Esporte, valorizo fatores como motivação, disciplina, confiança e preparação mental. Já a Cinesiologia e a Biomecânica contribuem para uma análise mais precisa dos movimentos, favorecendo a eficiência técnica e a individualização dos exercícios.
-Meu compromisso é transformar conhecimento científico em estratégias de treinamento personalizadas, respeitando as necessidades, os limites e os objetivos de cada pessoa.
-Na Drop Sports, acredito que evoluir não é apenas alcançar resultados, mas construir uma trajetória de desenvolvimento físico e mental com propósito, segurança e consistência.
-DROP SPORTS — Ciência aplicada ao movimento. Evolução construída com propósito.</span>
+                    <div className="bio-notice"><strong>Sobre o profissional</strong>
+                        <blockquote className="trainer-account">
+                            <p>Comecei minha preparação cerca de um ano antes do curso. Eu sabia que meu ponto fraco era a natação. Conciliar os treinos com a rotina pesada do trabalho era um desafio diário. Muitas vezes o tempo e a energia não davam para tudo, e foi aí que a Drop entrou.</p>
+                            <p>Com treinos bem planejados, cada um com um objetivo claro, e acompanhamento de perto, parei de só treinar e passei a evoluir de verdade. Cada ajuste na técnica, cada série e cada correção tinha um porquê. Pela primeira vez, eu sentia que estava construindo algo, e não só cumprindo tabela.</p>
+                            <p>Teve dia de chegar cansado do trabalho e ainda cair na piscina, de nadar com o corpo pedindo pra parar e a cabeça dizendo que dava pra deixar pra amanhã. Cada treino era um tijolo, e eu sabia que nenhum deles podia faltar.</p>
+                            <p>A evolução veio. No fim da preparação, eu conseguia ficar mais de 50 minutos na água com mais peso do que o exigido. Quem me viu no começo, lutando pra me manter na piscina, sabe o quanto isso significou. E não foi só na água: na corrida e na musculação, atingi índices que no início pareciam impossíveis. Não foi talento, foi constância.</p>
+                            <p>Cheguei ao curso preparado, e isso fez toda a diferença. Foram meses de muita exigência física e mental, e a base que construí antes me sustentou em cada etapa. Nos momentos mais duros, eu lembrava de todos os treinos e sabia que estava pronto.</p>
+                            <p>Agradeço à Drop por acreditar no processo comigo, até quando eu mesmo duvidava. Pra quem está se preparando: confie no plano, respeite o processo e não pule etapas. O curso começa muito antes do primeiro dia.</p>
+                        </blockquote>
                     </div>
                     <Link to="/contato" className="button">Vamos conversar <ArrowUpRight size={18}/></Link></div>
             </div>

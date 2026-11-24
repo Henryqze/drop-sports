@@ -12,13 +12,24 @@ const icons = {
 
 export function TrainingCard({item, index}) {
     const Icon = icons[item.icon] || Activity;
-    return <article className="training-card">
-        <div className="training-card-top"><span className="training-icon"><Icon size={26}
-                                                                                 strokeWidth={1.6}/></span><span
-            className="card-index">0{index + 1}</span></div>
-        <div><span className="mini-label">{item.tag}</span><h3>{item.title}</h3><p>{item.description}</p></div>
-        <Link className="card-link" to={`/contato?interesse=${encodeURIComponent(item.title)}`}
-              aria-label={`Tenho interesse em ${item.title}`}><ArrowUpRight size={20}/></Link></article>
+
+    return (
+        <article className="training-card">
+            <div className="training-card-top">
+                <span className="training-icon"><Icon size={26} strokeWidth={1.6} /></span>
+                <span className="card-index">0{index + 1}</span>
+            </div>
+            <div>
+                <span className="mini-label">{item.tag}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+            </div>
+            <Link className="card-link" to={`/contato?interesse=${encodeURIComponent(item.title)}`}
+                  aria-label={`Tenho interesse em ${item.title}`}>
+                <ArrowUpRight size={20} />
+            </Link>
+        </article>
+    );
 }
 
 export function ConsultingCard({item}) {
