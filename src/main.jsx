@@ -8,7 +8,6 @@ import Galeria from './pages/Galeria';
 import Home from './pages/Home';
 import NosConheca from './pages/NosConheca';
 import Nutricao from './pages/Nutricao';
-import Psicologa from './pages/Psicologa';
 import Treinos from './pages/Treinos';
 import './styles.css';
 
@@ -31,7 +30,6 @@ function App() {
                     <Route path="/treinos" element={<Treinos />} />
                     <Route path="/consultorias" element={<Consultorias />} />
                     <Route path="/nutricao" element={<Nutricao />} />
-                    <Route path="/psicologa" element={<Psicologa />} />
                     <Route path="/galeria" element={<Galeria />} />
                     <Route path="/contato" element={<Contato />} />
                     <Route path="/nos-conheca" element={<NosConheca />} />

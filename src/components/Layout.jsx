@@ -7,7 +7,6 @@ const links = [
     ['/treinos', 'Treinos'],
     ['/consultorias', 'Consultorias'],
     ['/nutricao', 'Nutrição'],
-    ['/psicologa', 'Psicóloga'],
     ['/galeria', 'Galeria'],
     ['/contato', 'Contato'],
     ['/nos-conheca', 'Nos conheça']

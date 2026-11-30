@@ -1,7 +1,7 @@
 ﻿import {Link} from 'react-router-dom';
 import {ArrowUpRight, Check} from 'lucide-react';
 import {PageHero, SectionHeading} from '../components/Layout';
-import {nutritionBenefit} from '../data/content';
+import {nutritionBenefit, premiumNutritionDiscount} from '../data/content';
 import profilePhoto from '../assets/nutricao/nutricionista-perfil.png';
 import premiumPhoto from '../assets/nutricao/nutricionista-premium.png';
 
@@ -16,12 +16,10 @@ export default function Nutricao() {
     return <>
         <PageHero eyebrow="NUTRIÇÃO / DROP SPORTS"
                   title={<>NUTRIÇÃO<br/><em>ESPORTIVA.</em></>}
-                  description="Acompanhamento nutricional que considera sua rotina de treinos e seus objetivos no esporte."/>
+                  description="Acompanhamento nutricional contratado à parte, voltado à sua rotina de treinos e aos seus objetivos no esporte ou no Curso Operacional."/>
 
         <section className="section">
-            <div className="container about-full-grid">
-                <img className="nutrition-portrait" src={profilePhoto} alt="Nutricionista da Drop Sports"
-                     width={854} height={1280}/>
+            <div className="container about-full-grid nutrition-profile">
                 <div>
                     <SectionHeading eyebrow="FORMAÇÃO PROFISSIONAL" title="Conheça a nutricionista"/>
                     <ul className="nutrition-credentials">
@@ -30,20 +28,22 @@ export default function Nutricao() {
                         ))}
                     </ul>
                 </div>
+                <img className="nutrition-portrait" src={profilePhoto} alt="Nutricionista da Drop Sports"
+                     width={854} height={1280} loading="lazy" decoding="async"/>
             </div>
         </section>
 
         <section className="section section-alt">
             <div className="container about-full-grid">
-                <div>
-                    <SectionHeading eyebrow="PLANOS PREMIUM" title={nutritionBenefit}
-                                    description="Benefício incluído nos planos Premium de Corrida e Multi Esportes, nas opções semestral e anual."/>
+                <div className="nutrition-premium-copy">
+                    <SectionHeading eyebrow="PLANOS PREMIUM" title={premiumNutritionDiscount}
+                                    description="Ao contratar um plano de treino Premium de Modalidade individual ou Multi Esportes, semestral ou anual, você ganha desconto com a nutricionista. O atendimento nutricional é opcional e contratado à parte."/>
                     <Link className="button" to={`/contato?interesse=${encodeURIComponent(nutritionBenefit)}`}>
                         Tenho interesse <ArrowUpRight size={18} aria-hidden="true"/>
                     </Link>
                 </div>
                 <img className="nutrition-portrait" src={premiumPhoto} alt=""
-                     width={854} height={1280} loading="lazy"/>
+                     width={854} height={1280} loading="lazy" decoding="async"/>
             </div>
         </section>
     </>;

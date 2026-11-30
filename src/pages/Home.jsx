@@ -12,7 +12,7 @@ export default function Home() {
     const [visivel, setVisivel] = useState(true);
 
     useEffect(() => {
-        if (fotos.length <= 3) return;
+        if (fotos.length <= 3 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         let timeout;
 
@@ -110,6 +110,8 @@ export default function Home() {
                     src="/images/imagemdrop.png"
                     alt=" Drop Sports"
                     className="trainer-photo"
+                    loading="lazy"
+                    decoding="async"
                 /></div>
             </div>
         </section>
@@ -134,6 +136,8 @@ export default function Home() {
                                         src={foto}
                                         alt={`Atividade Drop Sports ${index + 1}`}
                                         className="gallery-photo"
+                                        loading="lazy"
+                                        decoding="async"
                                     />
                                 </div>
                             );

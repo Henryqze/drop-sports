@@ -6,10 +6,11 @@ import {training, consulting, nutritionBenefit} from '../data/content';
 
 export default function Contato() {
     const [params] = useSearchParams();
+    const interesse = params.get('interesse') || '';
     const [form, setForm] = useState({
         nome: '',
         telefone: '',
-        interesse: params.get('interesse') || '',
+        interesse: consulting.find(plano => plano.previousTitle === interesse)?.title ?? interesse,
         mensagem: '',
         consentimento: false
     });

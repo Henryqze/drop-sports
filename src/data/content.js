@@ -4,7 +4,7 @@ export const training = [
         id: 'multi-esportes',
         title: 'Multi Esportes',
         tag: 'RESISTÊNCIA & SUPERAÇÃO',
-        description: 'Treinamento integrado de natação, ciclismo e corrida para desenvolver resistência, técnica e desempenho.',
+        description: 'Treinamento integrado de natação, ciclismo, corrida e musculação para desenvolver resistência, técnica e desempenho.',
         icon: 'medal'
     },
     {
@@ -45,12 +45,14 @@ export const training = [
 ];
 
 export const nutritionBenefit = 'Acompanhamento nutricional';
+export const premiumNutritionDiscount = 'Desconto com a nutricionista';
 
 export const consulting = [
     {
         number: '01',
-        title: 'Consultoria online',
-        description: 'Orientação à distância para quem quer treinar com organização, mesmo com uma rotina corrida.',
+        title: 'Plano Comum',
+        previousTitle: 'Consultoria online',
+        description: 'Treine com um planejamento adaptado ao seu objetivo e receba orientação à distância.',
         features: [
             'Plano adaptado ao objetivo',
             'Acompanhamento remoto',
@@ -59,12 +61,14 @@ export const consulting = [
     },
     {
         number: '02',
-        title: 'Plano individualizado',
-        description: 'Estratégia de treino construída considerando seu nível, disponibilidade e metas.',
+        title: 'Plano Premium',
+        previousTitle: 'Plano individualizado',
+        description: 'Tenha mais acesso ao treinador para tirar dúvidas e receber orientações ao longo dos treinos.',
         features: [
             'Avaliação inicial',
-            'Planejamento individual',
-            'Revisões periódicas'
+            'Planejamento individual com revisões periódicas',
+            'Maior acesso ao treinador',
+            premiumNutritionDiscount
         ]
     }
 ];

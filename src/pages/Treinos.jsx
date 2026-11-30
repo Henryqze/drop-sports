@@ -1,12 +1,12 @@
 import {Link} from 'react-router-dom';
-import {training, nutritionBenefit} from '../data/content';
+import {training, nutritionBenefit, premiumNutritionDiscount} from '../data/content';
 import {TrainingCard} from '../components/Cards';
 import {PageHero, SectionHeading, CTA} from '../components/Layout';
 
 const planos = [
-    { modalidade: 'Corrida', opcoes: [{ nome: 'Básico', semestral: 200, anual: 175 }, { nome: 'Premium', semestral: 250, anual: 230 }] },
-    { modalidade: 'Multi Esportes', opcoes: [{ nome: 'Básico', semestral: 350, anual: 300 }, { nome: 'Premium', semestral: 420, anual: 380 }] },
-    { modalidade: 'Curso Operacional', opcoes: [{ nome: 'Plano', semestral: 300, anual: 275 }] },
+    { modalidade: 'Modalidade individual', descricao: 'Escolha uma modalidade: Natação, Ciclismo, Corrida ou Musculação.', opcoes: [{ nome: 'Básico', semestral: 200, anual: 175 }, { nome: 'Premium', semestral: 250, anual: 230 }] },
+    { modalidade: 'Multi Esportes', descricao: 'Treine todas as modalidades: Natação, Ciclismo, Corrida e Musculação.', opcoes: [{ nome: 'Básico', semestral: 350, anual: 300 }, { nome: 'Premium', semestral: 420, anual: 380 }] },
+    { modalidade: 'Curso Operacional', opcoes: [{ nome: 'Plano', semestral: 300, anual: 275, nutricao: nutritionBenefit }] },
 ];
 
 const moeda = valor => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -17,7 +17,7 @@ export default function Treinos() {
         <section className="section">
             <div className="container"><SectionHeading eyebrow="ESCOLHA SEU CAMINHO" title={<>Movimento para <span
                 className="muted">cada objetivo.</span></>}
-                                                       description="Conheça as modalidades disponíveis e converse com a equipe para encontrar a melhor opção."/>
+                                                       description={<>Conheça as modalidades disponíveis ou <a className="text-link" href="#planos-e-valores">veja os planos e valores</a>.</>}/>
                 <div className="training-grid">
                     {training.map((modalidade, index) => (
                         <TrainingCard
@@ -29,35 +29,34 @@ export default function Treinos() {
                 </div>
             </div>
         </section>
-        <section className="section" aria-label="Planos e valores">
+        <section id="planos-e-valores" className="section section-alt" aria-label="Planos e valores">
             <div className="container">
                 <SectionHeading eyebrow="PLANOS E VALORES / DROP SPORTS"
                                 title={<>Escolha seu <span className="muted">plano.</span></>}
                                 description="Confira os valores por modalidade e período de contratação."/>
-                <div className="training-grid" style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px'}}>
-                    {planos.map(({modalidade, opcoes}) => (
-                        <article key={modalidade} style={{border: '1px solid currentColor', borderRadius: '16px', padding: '24px', minWidth: 0}}>
-                            <h3 style={{marginBottom: '20px', fontSize: '1.5rem'}}>{modalidade}</h3>
-                            {opcoes.map(({nome, semestral, anual}, i) => (
-                                <div key={nome} style={{padding: '16px 0', borderTop: i ? '1px solid currentColor' : 'none'}}>
-                                    <h4 style={{marginBottom: '12px'}}>{nome}</h4>
-                                    <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px'}}>
+                <div className="plans-grid">
+                    {planos.map(({modalidade, descricao, opcoes}) => (
+                        <article key={modalidade} className="plan-card">
+                            <h3>{modalidade}</h3>
+                            {descricao && <p className="muted">{descricao}</p>}
+                            {opcoes.map(({nome, semestral, anual, nutricao}) => (
+                                <div key={nome} className="plan-option">
+                                    <h4>{nome}</h4>
+                                    <div className="plan-prices">
                                         {[['Semestral', semestral], ['Anual', anual]].map(([periodo, valor]) => (
-                                            <div key={periodo} style={{padding: '12px', borderRadius: '10px', background: 'rgba(127,127,127,.10)'}}>
+                                            <div key={periodo} className="plan-price">
                                                 <small className="muted">{periodo}</small>
-                                                <strong style={{display: 'block', fontSize: 'clamp(1rem, 2vw, 1.35rem)', marginTop: '6px'}}>{moeda(valor)}</strong>
+                                                <strong>{moeda(valor)}</strong>
                                             </div>
                                         ))}
                                     </div>
-                                    {nome === 'Premium' && (
-                                        <>
+                                    {(nome === 'Premium' || nutricao) && (
+                                        <div>
                                             <Link className="text-link plan-benefit" to="/nutricao">
-                                                {nutritionBenefit} incluído
+                                                {nutricao ?? premiumNutritionDiscount}
                                             </Link>
-                                            <Link className="text-link plan-benefit" to="/psicologa">
-                                                Acesso a uma psicóloga
-                                            </Link>
-                                        </>
+                                            <p className="muted"><small>Atendimento nutricional contratado à parte.</small></p>
+                                        </div>
                                     )}
                                 </div>
                             ))}
