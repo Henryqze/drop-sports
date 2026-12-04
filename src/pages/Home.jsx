@@ -9,6 +9,9 @@ import Photo from '../components/Photo';
 import GalleryCarousel from '../components/GalleryCarousel';
 import {portraitIds} from '../data/cloudinary';
 
+const values = ['Disciplina', 'Movimento', 'Consistência', 'Evolução'];
+const tickerItems = Array.from({length: 4}, () => values).flat();
+
 export default function Home() {
     const [expanded, setExpanded] = useState(0);
 
@@ -27,8 +30,21 @@ export default function Home() {
                 PARA EXPLORAR ↓</a></div>
             <div className="hero-deco" aria-hidden="true">DROP</div>
         </section>
-        <div className="ticker" aria-label="Valores da Drop Sports">
-            <div>DISCIPLINA <span>✳</span> MOVIMENTO <span>✳</span> CONSISTÊNCIA <span>✳</span> EVOLUÇÃO <span>✳</span> DISCIPLINA <span>✳</span> MOVIMENTO <span>✳</span>
+        <div className="ticker">
+            <div className="ticker-viewport">
+                <div className="ticker-track">
+                    {[false, true].map(duplicate => (
+                        <ul key={String(duplicate)} className="ticker-values"
+                            aria-label={duplicate ? undefined : 'Valores da Drop Sports'}
+                            aria-hidden={duplicate || undefined}>
+                            {tickerItems.map((value, index) => (
+                                <li key={`${value}-${index}`} aria-hidden={index >= values.length || undefined}>
+                                    {value}<span aria-hidden="true"/>
+                                </li>
+                            ))}
+                        </ul>
+                    ))}
+                </div>
             </div>
         </div>
         <section id="manifesto" className="section manifesto-section">

@@ -355,23 +355,116 @@ p {
 }
 
 .ticker {
-    background: #00c3d0;
-    color: #0c1714;
+    border-block: 1px solid #00c3d049;
+    background: linear-gradient(90deg, #101a17, #142723 50%, #101a17);
+    color: #e0eeea;
+    font-size: clamp(11px, 1.25vw, 13px);
+    font-weight: 800;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.ticker-viewport {
+    container-type: inline-size;
     overflow: hidden;
-    padding: 17px 0;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: .14em;
-    white-space: nowrap
+    mask-image: linear-gradient(to right, transparent, #000 clamp(14px, 5%, 64px),
+        #000 calc(100% - clamp(14px, 5%, 64px)), transparent);
 }
 
-.ticker div {
+.ticker-track {
+    display: flex;
     width: max-content;
-    margin: auto
+    animation: ticker-scroll 17s linear infinite;
 }
 
-.ticker span {
-    padding: 0 30px
+.ticker-values {
+    display: flex;
+    flex: none;
+    justify-content: space-around;
+    align-items: center;
+    gap: clamp(20px, 3vw, 38px);
+    min-width: 100vw;
+    min-width: 100cqw;
+    margin: 0;
+    padding: 18px clamp(18px, 3vw, 40px);
+    list-style: none;
+    white-space: nowrap;
+}
+
+.ticker-values li {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 38px);
+}
+
+.ticker-values li:nth-child(n + 5) {
+    display: none;
+}
+
+.ticker-values li > span {
+    width: 5px;
+    height: 5px;
+    border: 1px solid #00c3d0;
+    transform: rotate(45deg);
+}
+
+@keyframes ticker-scroll {
+    to { transform: translateX(-50%); }
+}
+
+@media (min-width: 960px) {
+    .ticker-track {
+        animation-duration: 29s;
+    }
+
+    .ticker-values li:nth-child(-n + 8) {
+        display: flex;
+    }
+}
+
+@media (min-width: 1560px) {
+    .ticker-track {
+        animation-duration: 42s;
+    }
+
+    .ticker-values li:nth-child(-n + 12) {
+        display: flex;
+    }
+}
+
+@media (min-width: 2200px) {
+    .ticker-track {
+        animation-duration: 54s;
+    }
+
+    .ticker-values li:nth-child(n) {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-viewport {
+        mask-image: none;
+    }
+
+    .ticker-track {
+        width: 100%;
+        animation: none;
+    }
+
+    .ticker-values {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    .ticker-values li:nth-child(n + 5),
+    .ticker-values span,
+    .ticker-values[aria-hidden="true"] {
+        display: none;
+    }
 }
 
 .manifesto-grid {
