@@ -36,6 +36,6 @@ export function ConsultingCard({item}) {
     return <article className="consulting-card"><span className="consulting-number">{item.number} / CONSULTORIA</span>
         <h3>{item.title}</h3><p>{item.description}</p>
         <ul>{item.features.map(f => <li key={f}><span className="checkmark">↗</span>{f}</li>)}</ul>
-        <Link to={`/contato?interesse=${encodeURIComponent(item.title)}`} className="text-link">Tenho
+        <Link to={`/contato?plano=${encodeURIComponent(item.title)}`} className="text-link">Tenho
             interesse <ArrowUpRight size={18}/></Link></article>
 }

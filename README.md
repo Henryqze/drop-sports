@@ -75,7 +75,7 @@ O projeto seguirá uma arquitetura com separação entre frontend e backend.
 
 **Banco de dados (PostgreSQL):** responsável pela persistência dos dados.
 
-**Armazenamento de imagens:** serviço externo a ser definido, permitindo gerenciamento das fotografias sem alterações no código-fonte.
+**Armazenamento de imagens:** entrega de fotografias públicas pelo Cloudinary, com os Public IDs definidos na configuração do frontend.
 
 Essa organização permitirá expandir o sistema com novas páginas e funcionalidades.
 
@@ -141,15 +141,25 @@ Para criar um arquivo local de configuração, copie o exemplo para `.env` e aju
 
 A integração com a API Spring Boot ainda está planejada.
 
-## 🔒 Privacidade e imagens
+## Fotos no Cloudinary
 
-As fotografias utilizadas no desenvolvimento pertencem ao acervo do projeto e não estão incluídas no repositório público.
+O catálogo padrão usa as imagens públicas da conta `trbbisdp`, incluindo o favicon, e funciona com a configuração padrão do Vite. Para trocar a conta ou as fotos, use as variáveis opcionais listadas em `.env.example`. Informe o identificador da imagem que aparece na URL de entrega, incluindo a pasta quando ela fizer parte do ID.
 
-As pastas de imagens privadas são ignoradas pelo Git.
+| Variável | Imagem |
+| --- | --- |
+| `VITE_CLOUDINARY_HOME_ID` | Foto institucional na página inicial |
+| `VITE_CLOUDINARY_TRAINER_ID` | Foto do treinador em Nos conheça |
+| `VITE_CLOUDINARY_NUTRITION_PROFILE_ID` | Retrato da nutricionista |
+| `VITE_CLOUDINARY_NUTRITION_PREMIUM_ID` | Foto da seção Planos Premium |
+| `VITE_CLOUDINARY_GALLERY_IDS` | IDs separados por vírgulas, na ordem da Galeria e do carrossel da Home |
 
-**Consequentemente, algumas imagens não serão exibidas ao executar a versão pública do código.** Isso não impede a análise da estrutura e dos componentes React.
+Execute `npm run build` após alterar a configuração. A Galeria e o carrossel da Home consomem a lista exportada em `src/data/fotos.js`. Uma futura integração REST pode alimentar as duas interfaces com o mesmo formato de item, com `key` para a identificação e `publicId` para a entrega da foto pelo Cloudinary.
 
-Futuramente, as fotografias serão gerenciadas por meio de um sistema administrativo e armazenamento externo.
+As variáveis `VITE_*` ficam visíveis no frontend publicado. Use somente o cloud name e os Public IDs. Guarde as credenciais da conta fora dessas variáveis.
+
+### Vercel
+
+Selecione o diretório que contém `package.json` como raiz do projeto na Vercel e use o preset Vite. O comando de build é `npm run build`, com saída em `dist`. O arquivo `vercel.json` permite abrir ou recarregar rotas internas, como `/nutricao`, diretamente.
 
 ## 📈 Evolução do projeto
 

@@ -1,36 +1,16 @@
 import {Link} from 'react-router-dom';
-import {ArrowRight, ArrowUpRight, ChevronDown, MoveUpRight, Play} from 'lucide-react';
-import {useEffect, useState} from 'react';
+import {ArrowRight, ArrowUpRight, ChevronDown} from 'lucide-react';
+import {useState} from 'react';
 import {training, consulting, faq} from '../data/content';
 import {SectionHeading, CTA} from '../components/Layout';
 import {TrainingCard, ConsultingCard} from '../components/Cards';
 import {fotos} from "../data/fotos";
+import Photo from '../components/Photo';
+import GalleryCarousel from '../components/GalleryCarousel';
+import {portraitIds} from '../data/cloudinary';
 
 export default function Home() {
     const [expanded, setExpanded] = useState(0);
-    const [inicio, setInicio] = useState(0);
-    const [visivel, setVisivel] = useState(true);
-
-    useEffect(() => {
-        if (fotos.length <= 3 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        let timeout;
-
-        const intervalo = setInterval(() => {
-            setVisivel(false);
-
-            timeout = setTimeout(() => {
-                setInicio(atual => (atual + 1) % fotos.length);
-                setVisivel(true);
-            }, 500);
-
-        }, 5000);
-
-        return () => {
-            clearInterval(intervalo);
-            clearTimeout(timeout);
-        };
-    }, []);
 
     return <>
         <section className="home-hero">
@@ -106,8 +86,9 @@ export default function Home() {
                     EVOLUÇÃO, <em>EXISTE UM PROPÓSITO.</em></h2><p>Mais do que séries e repetições: uma abordagem que
                     valoriza pessoas, histórias e conquistas.</p><Link className="text-link" to="/nos-conheca">Nos
                     conheça <ArrowUpRight size={18}/></Link></div>
-                <div className="about-placeholder"><img
-                    src="/images/imagemdrop.png"
+                <div className="about-placeholder"><Photo
+                    publicId={portraitIds.home}
+                    deliveryWidth={1200}
                     alt=" Drop Sports"
                     className="trainer-photo"
                     loading="lazy"
@@ -121,29 +102,7 @@ export default function Home() {
                                                                    title={<>Movimento em <span className="muted">cada detalhe.</span></>}
                                                                    description="Um espaço para registrar treinos, bastidores e conquistas."/><Link
                     className="text-link" to="/galeria">Explorar galeria <ArrowUpRight size={18}/></Link></div>
-                <div className={`gallery-preview ${visivel ? "fade-in" : "fade-out"}`}>
-                    {Array.from(
-                        {length: Math.min(3, fotos.length)},
-                        (_, index) => {
-                            const foto = fotos[(inicio + index) % fotos.length];
-
-                            return (
-                                <div
-                                    className={`gallery-placeholder gallery-${index + 1}`}
-                                    key={index}
-                                >
-                                    <img
-                                        src={foto}
-                                        alt={`Atividade Drop Sports ${index + 1}`}
-                                        className="gallery-photo"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                </div>
-                            );
-                        }
-                    )}
-                </div>
+                <GalleryCarousel photos={fotos}/>
             </div>
         </section>
         <section className="section">

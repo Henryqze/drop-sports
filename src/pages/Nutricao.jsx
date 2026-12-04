@@ -1,9 +1,9 @@
 ﻿import {Link} from 'react-router-dom';
 import {ArrowUpRight, Check} from 'lucide-react';
 import {PageHero, SectionHeading} from '../components/Layout';
+import Photo from '../components/Photo';
 import {nutritionBenefit, premiumNutritionDiscount} from '../data/content';
-import profilePhoto from '../assets/nutricao/nutricionista-perfil.png';
-import premiumPhoto from '../assets/nutricao/nutricionista-premium.png';
+import {portraitIds} from '../data/cloudinary';
 
 const credentials = [
     'Pós-graduação em Nutrição Esportiva',
@@ -28,7 +28,8 @@ export default function Nutricao() {
                         ))}
                     </ul>
                 </div>
-                <img className="nutrition-portrait" src={profilePhoto} alt="Nutricionista da Drop Sports"
+                <Photo className="nutrition-portrait" publicId={portraitIds.nutritionProfile}
+                     deliveryWidth={1200} alt="Nutricionista da Drop Sports"
                      width={854} height={1280} loading="lazy" decoding="async"/>
             </div>
         </section>
@@ -42,7 +43,8 @@ export default function Nutricao() {
                         Tenho interesse <ArrowUpRight size={18} aria-hidden="true"/>
                     </Link>
                 </div>
-                <img className="nutrition-portrait" src={premiumPhoto} alt=""
+                <Photo className="nutrition-portrait" publicId={portraitIds.nutritionPremium}
+                     deliveryWidth={1200} alt=""
                      width={854} height={1280} loading="lazy" decoding="async"/>
             </div>
         </section>

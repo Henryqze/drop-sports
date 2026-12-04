@@ -2,9 +2,11 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight, Instagram, X } from 'lucide-react';
 import { CTA, PageHero, SectionHeading } from '../components/Layout';
 import { fotos } from '../data/fotos';
+import { contact } from '../data/contact';
+import Photo from '../components/Photo';
 
 export default function Galeria() {
-    const instagram = import.meta.env.VITE_INSTAGRAM_USERNAME;
+    const { instagram } = contact;
     const dialog = useRef(null);
     const [fotoAberta, setFotoAberta] = useState(null);
 
@@ -28,8 +30,8 @@ export default function Galeria() {
                             title={<>Cada treino, <span className="muted">uma história.</span></>}
                         />
                         {instagram && (
-                            <a className="text-link" href={`https://instagram.com/${instagram}`}
-                               target="_blank" rel="noreferrer">
+                            <a className="text-link" href={`https://www.instagram.com/${instagram}/`}
+                               target="_blank" rel="noopener noreferrer">
                                 <Instagram size={18} /> Ver Instagram <ArrowUpRight size={18} />
                             </a>
                         )}
@@ -38,13 +40,14 @@ export default function Galeria() {
                     <div className="gallery-grid">
                         {fotos.map((foto, index) => (
                             <button
-                                key={foto}
+                                key={foto.key}
                                 type="button"
                                 className="gallery-thumbnail"
                                 aria-label={`Ampliar foto ${index + 1} da Drop Sports`}
                                 onClick={() => abrirFoto(foto, index + 1)}
                             >
-                                <img className="gallery-photo" src={foto} alt="" loading="lazy" decoding="async" />
+                                <Photo className="gallery-photo" publicId={foto.publicId}
+                                       deliveryWidth={800} alt="" loading="lazy" decoding="async" />
                             </button>
                         ))}
                     </div>
@@ -57,7 +60,8 @@ export default function Galeria() {
                             </button>
                         </form>
                         {fotoAberta && (
-                            <img src={fotoAberta.foto} alt={`Atividade da Drop Sports, foto ${fotoAberta.numero}`} />
+                            <Photo publicId={fotoAberta.foto.publicId}
+                                   deliveryWidth={1600} alt={`Atividade da Drop Sports, foto ${fotoAberta.numero}`} />
                         )}
                     </dialog>
                 </div>

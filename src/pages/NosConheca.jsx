@@ -1,14 +1,17 @@
 import {Link} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
 import {PageHero, SectionHeading, CTA} from '../components/Layout';
+import Photo from '../components/Photo';
+import {portraitIds} from '../data/cloudinary';
 
 export default function NosConheca() {
     return <><PageHero eyebrow="NOSSA ESSÊNCIA / DROP SPORTS" title={<>MUITO ALÉM<br/><em>DO TREINO.</em></>}
                        description="Conheça a filosofia por trás da Drop Sports: movimento, compromisso e evolução constante."/>
         <section className="section">
             <div className="container about-full-grid">
-                <div className="about-photo"><img
-                    src="/images/imagemtreinador.png"
+                <div className="about-photo"><Photo
+                    publicId={portraitIds.trainer}
+                    deliveryWidth={1200}
                     alt="Treinador da Drop Sports"
                     className="trainer-photo"
                 /></div>

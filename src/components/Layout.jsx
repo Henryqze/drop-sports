@@ -1,6 +1,7 @@
 import {useState, useEffect} from 'react';
 import {Link, NavLink, useLocation} from 'react-router-dom';
 import {ArrowUpRight, Instagram, Menu, X, ArrowRight} from 'lucide-react';
+import {contact} from '../data/contact';
 
 const links = [
     ['/', 'Início'],
@@ -8,7 +9,7 @@ const links = [
     ['/consultorias', 'Consultorias'],
     ['/nutricao', 'Nutrição'],
     ['/galeria', 'Galeria'],
-    ['/contato', 'Contato'],
+    ['/contato', 'Fale conosco'],
     ['/nos-conheca', 'Nos conheça']
 ];
 
@@ -23,25 +24,25 @@ export function Header() {
     useEffect(() => setOpen(false), [location]);
     return <header className="site-header">
         <div className="container nav-shell"><Brand/>
-            <nav className={open ? 'nav-links open' : 'nav-links'}
+            <nav id="main-nav" className={open ? 'nav-links open' : 'nav-links'}
                  aria-label="Navegação principal">{links.map(([to, label]) => <NavLink end={to === '/'} key={to} to={to}
                                                                                        className={({isActive}) => isActive ? 'active' : ''}>{label}</NavLink>)}</nav>
             <Link className="button button-small nav-cta" to="/contato">Começar agora <ArrowUpRight size={16}/></Link>
-            <button className="menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open}
+            <button type="button" className="menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+                    aria-expanded={open} aria-controls="main-nav"
                     onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
         </div>
     </header>
 }
 
 export function Footer() {
-    const insta = import.meta.env.VITE_INSTAGRAM_USERNAME;
-    const email = import.meta.env.VITE_CONTACT_EMAIL;
+    const {instagram, email} = contact;
     return <footer className="site-footer">
         <div className="container footer-top">
             <div><Brand/><p>Movimento com propósito. Evolução com consistência.</p></div>
             <div><h4>Explore</h4>{links.slice(1).map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div>
-            <div><h4>Entre em contato</h4><Link to="/contato">Vamos conversar <ArrowRight size={15}/></Link>{insta &&
-                <a href={`https://instagram.com/${insta}`} target="_blank" rel="noreferrer"><Instagram
+            <div><h4>Entre em contato</h4><Link to="/contato">Vamos conversar <ArrowRight size={15}/></Link>{instagram &&
+                <a href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="noopener noreferrer"><Instagram
                     size={15}/> Instagram</a>}{email && <a href={`mailto:${email}`}>{email}</a>}</div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Drop Sports. Todos os direitos reservados.</span><span>Feito para quem não para.</span>
