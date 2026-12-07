@@ -956,11 +956,12 @@ p {
 }
 
 .about-full-grid {
-    gap: 90px
+    gap: 40px clamp(40px, 7vw, 90px)
 }
 
 .about-photo {
-    height: 650px
+    height: clamp(440px, 48vw, 560px);
+    border-radius: 16px;
 }
 
 .nutrition-portrait {
@@ -1075,12 +1076,57 @@ p {
     gap: 10px
 }
 
-.trainer-account {
-    margin: 12px 0 0;
+.trainer-credentials {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 24px;
 }
 
-.about-full-grid .trainer-account p:last-child {
-    margin-bottom: 0;
+.trainer-credential {
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid #ffffff19;
+    border-radius: 16px;
+    background: #1a241e;
+}
+
+.trainer-credential h3 {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.trainer-credential h3 svg {
+    flex-shrink: 0;
+    color: #00c3d0;
+}
+
+.trainer-credential ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding-inline-start: 20px;
+    color: #b0bcb3;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.trainer-credential li::marker {
+    color: #00c3d0;
+}
+
+.trainer-results strong {
+    display: block;
+    color: #f0f5f1;
+}
+
+.trainer-results span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
 }
 
 .bio-notice strong {
@@ -1411,6 +1457,11 @@ p {
 
     .about-photo {
         height: clamp(300px, 65vw, 500px)
+    }
+
+    .trainer-credentials {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
     .nutrition-portrait {
